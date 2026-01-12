@@ -1,0 +1,31 @@
+Dataset Specification: MIRAGE-2019 Pre-processed Subset
+
+Overview This dataset is a serialized derivative of the MIRAGE-2019 mobile traffic dataset, pre-processed using a time-series approach (likely adhering to the "Lopez" methodology) for application classification.
+
+Tensor Structure The data is organized as a 3-dimensional tensor with the shape (96999, 36, 4), defined as follows:
+
+Dimension 0 (Samples): 96,999 independent samples, where each sample represents a single bidirectional flow (biflow).
+
+Dimension 1 (Time Steps): The sequence consists of the first 36 packets of the flow.
+
+Dimension 2 (Features): Each packet is represented by 4 specific features.
+
+Feature Definitions The four features extracted for each packet are:
+
+DIR (Direction): Indicates whether the packet is upstream or downstream. Given the padding scheme, this likely spans values {-1, 0, 1}.
+
+PL (Payload Length): The size (in Bytes) of the Layer 4 (Transport) payload.
+
+TCPWIN (TCP Window Size): The size of the TCP Receive Window (set to 0 for UDP packets).
+
+IAT (Inter-Arrival Time): The time elapsed since the reception of the previous packet.
+
+Preprocessing Specifics
+
+Padding: The sequence length is fixed at 36. Flows containing fewer than 36 packets are padded using -1 (distinct from standard zero-padding) to fill the remaining time steps.
+
+Label Distribution The target variable maps to 40 distinct Android applications. The dataset exhibits severe class imbalance:
+
+Majority Classes: Examples include Facebook (~8,295 samples) and Messenger (~8,108 samples).
+
+Minority Classes: Examples include Google Drive (~361 samples) and Uber (~408 samples).
